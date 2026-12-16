@@ -6,33 +6,46 @@ export default function ProductCard({
     image,
     price,
     category,
+    year,
+    mileage,
+    fuel,
+    transmission,
     inStock
 }) {
     return (
-        <article className="bg-[rgba(0,233,233,0.637)] border border-[#f9fd00fa] rounded-[12px] p-[20px] flex flex-col gap-[12px] transition duration-300 hover:-translate-y-[5px] hover:shadow-[0_8px_20px_rgba(45,100,133,0.08)]">
+        <article className="flex flex-col gap-4 overflow-hidden rounded-xl border border-[#e5e9ed] bg-white p-4 transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_35px_rgba(23,33,43,0.12)]">
             <img
                 src={image}
                 alt={name}
-                className="w-full h-[180px] object-contain rounded-[8px] bg-[#ff0000]"
+                loading="lazy"
+                className="h-[210px] w-full rounded-lg bg-[#eef1f4] object-cover"
             />
-            <span className="text-[#64748b] text-[14px]">
-                {category}
-            </span>
-            <h2 className="text-[20px] m-0">{name}</h2>
-            <p className="text-[22px] font-bold m-0">
-                {price.toLocaleString()} сом
+            <div className="flex items-center justify-between gap-3">
+                <span className="text-sm font-semibold text-[#687482]">{category}</span>
+                <Badge
+                    title={inStock ? "В продаже" : "Зарезервирован"}
+                    variant={inStock ? "success" : "warning"}
+                />
+            </div>
+            <div>
+                <h2 className="m-0 text-xl font-bold text-[#17212b]">{name}</h2>
+                <p className="mb-0 mt-2 text-sm text-[#687482]">
+                    {year} год · {mileage} км
+                </p>
+            </div>
+            <div className="flex gap-2 text-xs text-[#46515c]">
+                <span className="rounded-md bg-[#f1f3f5] px-2.5 py-1.5">{fuel}</span>
+                <span className="rounded-md bg-[#f1f3f5] px-2.5 py-1.5">{transmission}</span>
+            </div>
+            <p className="m-0 text-2xl font-extrabold text-[#17212b]">
+                {price.toLocaleString("ru-RU")} сом
             </p>
-            <Badge
-                title={inStock ? "В наличии" : "Нет в наличии"}
-                variant={inStock ? "success" : "danger"}
-            />
             <Button
-                title="Купить"
+                title="Подробнее"
                 variant="primary"
                 disabled={!inStock}
-                onClick={() => alert(name)}
+                onClick={() => alert(`Вы выбрали: ${name}`)}
             />
-
         </article>
     );
 }
